@@ -155,12 +155,6 @@ El panel vendedor es de consulta y no ofrece acciones para crear, editar o elimi
 
 ## 7. Evidencias
 
-Las imágenes públicas incorporadas al documento son evidencia de la interfaz disponible durante la elaboración. Para completar la entrega con flujos que requieren cuenta, agrega capturas propias de:
+El directorio [`evidencias/`](./evidencias/README.md) contiene capturas numeradas del catálogo, filtros, carrito, compra de prueba y paneles por rol. Las capturas `01` a `03` corresponden a la interfaz pública consultada anteriormente; las `04` a `13` se generaron el 1 de diciembre de 2026 contra un backend local y aislado, con datos ficticios. No representan una sesión ni datos de producción.
 
-1. Catálogo y filtro de categorías.
-2. Carrito y resumen de compra.
-3. Confirmación de compra con boleta, usando datos de prueba.
-4. Panel ADMIN mostrando listado y formulario CRUD.
-5. Panel Vendedor con productos y boletas.
-
-Cada evidencia debe incluir número, título, imagen con borde negro de 1 px y una nota breve. No muestres contraseñas, tokens, datos personales ni claves de EC2. Se recomienda difuminar correos y direcciones de entrega reales.
+La evidencia `11_compra_confirmada_local.png` muestra una boleta de demostración; el proyecto no procesa pagos reales. La evidencia de API registra que las operaciones de escritura responden `401` sin token, `403` para VENDEDOR y `201` para ADMIN, además de la rotación y revocación del token de renovación. No se capturaron contraseñas ni tokens. Para una exposición final, el equipo puede agregar capturas tomadas en el despliegue que vaya a presentar.

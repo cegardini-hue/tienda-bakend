@@ -1,10 +1,13 @@
 # Plan y resultado de pruebas — Tienda React Duoc
 
-Las pruebas ejecutables del backend están en `backend/src/test/java/cl/tienda/api/ApiIntegrationTest.java`. Ejecuta desde la carpeta `backend`:
+Las pruebas se distribuyen en los dos repositorios separados. Para el backend, ejecuta desde la raíz de `tienda-bakend`:
 
 ```powershell
 .\mvnw.cmd test
 ```
+
+El comando también genera el reporte JaCoCo en `target/site/jacoco/index.html`; la suite está en `src/test/java/cl/tienda/api/ApiIntegrationTest.java`.
+En la última ejecución pasaron las 6 pruebas backend (0 fallos); la cobertura agregada fue 90,65% de instrucciones, 90,79% de líneas y 51,35% de branches.
 
 ## Cobertura automatizada backend
 
@@ -21,7 +24,7 @@ Las pruebas ejecutables del backend están en `backend/src/test/java/cl/tienda/a
 
 ## Verificaciones frontend
 
-En la raíz del proyecto ejecuta las pruebas React con Jasmine/Karma y el entorno DOM jsdom:
+En la raíz de `tienda-frontend` ejecuta las pruebas React con Jasmine/Karma y el entorno DOM jsdom:
 
 ```powershell
 npm test
@@ -29,7 +32,7 @@ npm run build
 npx eslint src/api src/auth src/components/NavbarTienda.jsx src/components/AdminSidebar.jsx src/views/CheckoutView.jsx src/views/PagoExitosoView.jsx src/views/LoginView.jsx src/views/admin src/views/seller src/App.jsx
 ```
 
-`npm test` compila los specs con Vite y los ejecuta en Karma/jsdom. Las cuatro pruebas frontend verifican que `ProductCard` renderice nombre, categoría y precio, y que el cliente guarde una sesión renovada o la limpie si el backend rechaza la cookie.
+`npm test` compila los specs con Vite y los ejecuta en Karma/jsdom. Genera `coverage/frontend/html/index.html` y `coverage/frontend/lcov.info`; la cobertura incluye los módulos `ProductCard` y `httpClient`, no toda la aplicación. En la última ejecución esos módulos alcanzaron 100% de statements, funciones y líneas, y 90% de branches. Las once pruebas frontend verifican el renderizado y el carrito de `ProductCard`, además de almacenamiento, renovación, reintento de solicitudes y rechazo de sesiones inválidas en el cliente HTTP. El runner exige al menos 90% de statements, funciones y líneas, y 85% de branches en esos módulos.
 
 ## Pruebas manuales de aceptación
 

@@ -34,4 +34,6 @@ La API rota el token de renovación en cada uso, almacena su hash SHA-256 en `re
 - Categorías: `/api/v1/categorias`
 - Boletas: `/api/v1/boletas`
 
-Productos y boletas se guardan mediante servicios y repositorios JPA en H2. Consulta `../docs/API_Postman.md` para los endpoints y ejemplos.
+Productos y boletas se guardan mediante servicios y repositorios JPA en H2. Consulta [`docs/API_Postman.md`](docs/API_Postman.md) para los endpoints y ejemplos.
+
+La documentación del sistema y sus evidencias están en [`docs/`](docs/), incluidos el [manual de usuario](docs/Manual_Usuario.md), el [ERS](docs/ERS_Parcial3.md) y el [índice de evidencias](docs/evidencias/README.md).
